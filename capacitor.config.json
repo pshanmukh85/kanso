@@ -1,0 +1,8 @@
+{
+  "appId": "com.kanso.focus",
+  "appName": "Kanso",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}
