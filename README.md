@@ -1,24 +1,15 @@
-# Kanso — Minimal Focus & Productivity (Android APK via GitHub Actions)
+# Kanso v1.1 — Fast Offline Android APK Build
 
-## Repository File Structure
+## What Was Fixed in v1.1
+- Removed Tailwind Play CDN (100% pure offline inline CSS — instant startup, zero runtime DOM-parsing lag)
+- Removed all GPU-heavy `backdrop-filter: blur()` and `filter: blur()` effects that caused Android WebView frame drops
+- Fixed Zen Mode buttons (the halo overlay previously intercepted taps) and added a top-right Exit Zen button + Android back-button support
+- Replaced `window.prompt()` subtasks with inline subtask inputs and switched focus links to safe ID lookups
 
-```text
-kanso-app/
-├── .github/
-│   └── workflows/
-│       └── build-apk.yml      # Automated GitHub Actions APK builder
-├── www/
-│   └── index.html             # Complete Kanso web app
-├── package.json               # Capacitor v8 dependencies
-├── capacitor.config.json      # Android app ID & webDir config
-├── .gitignore                 # Keeps node_modules & android out of Git
-└── README.md
-```
-
-## How to Build the APK on GitHub
-
-1. Create a new GitHub repository (e.g., `kanso-focus`).
-2. Extract `kanso-android-apk.zip` and upload/push **all files and folders** keeping the exact structure above (especially `.github/workflows/build-apk.yml` and `www/index.html`).
-3. Open your repository's **Actions** tab.
-4. Click **Build Kanso Android APK** → **Run workflow** (or it will start automatically on push to `main`).
-5. Once the workflow finishes (~2–3 minutes), open the completed run, scroll to **Artifacts**, download **`Kanso-Android-APK`**, unzip it, and install `app-debug.apk` on your Android phone.
+## Repository Structure
+- `.github/workflows/build-apk.yml`
+- `www/index.html`
+- `package.json`
+- `capacitor.config.json`
+- `.gitignore`
+- `README.md`
